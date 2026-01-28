@@ -1,0 +1,32 @@
+﻿<Page x:Class="BooksSochnevNovikov.views.Pages.DataGridPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BooksSochnevNovikov.views.Pages"
+      mc:Ignorable="d" 
+       d:DesignHeight="450" d:DesignWidth="635"
+ Title="DataGrid" Background="white">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="1*" />
+        </Grid.RowDefinitions>
+        <DataGrid Name="BooksDG" AutoGenerateColumns="False">
+            <DataGrid.Columns>
+                
+                    <DataGridTextColumn Header="Жанр" Binding="{Binding Rank}"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Title}"/>
+                <DataGridTextColumn Header="Автор" Binding="{Binding Author}"/>
+                <DataGridTextColumn Header="Дата публикации" Binding="{Binding Published}"/>
+                <DataGridTextColumn Header="Страна" Binding="{Binding Country.Name}"/>
+                <DataGridTextColumn Header="Язык" Binding="{Binding OriginalLanguage.Name}"/>
+                <DataGridTextColumn Header="Количество страниц" Binding="{Binding PageRabge}"/>
+                <DataGridTextColumn Header="Количество слов" Binding="{Binding WordCount}"/>
+
+               
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

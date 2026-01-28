@@ -1,0 +1,76 @@
+﻿<Page x:Class="BooksSochnevNovikov.views.Pages.ListBoxPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:BooksSochnevNovikov.views.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="635"
+      Title="ListBoxPage" Background="white">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*" />
+            <RowDefinition Height="1*" />
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+
+           
+            <Grid Grid.Row="0" Background="#EDEDED" >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="90"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="70"/>
+                    <ColumnDefinition Width="70"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Жанр" />
+                <TextBlock Text="Название" Grid.Column="1" />
+                <TextBlock Text="Автор" Grid.Column="2" />
+                <TextBlock Text="Дата пабликации" Grid.Column="3" />
+                <TextBlock Text="Страна" Grid.Column="4" />
+                <TextBlock Text="Язык" Grid.Column="5" />
+                <TextBlock Text="Количество страниц" Grid.Column="6" />
+                <TextBlock Text="Количество слов" Grid.Column="7" />
+            </Grid>
+
+           
+            <ListBox Grid.Row="1"
+             x:Name="BooksLb"
+             >
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Grid >
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="90"/>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="70"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Text="{Binding Rank}"/>
+                            <TextBlock Text="{Binding Title}" Grid.Column="1"/>
+                            <TextBlock Text="{Binding Author}" Grid.Column="2"/>
+                            <TextBlock Text="{Binding Published}" Grid.Column="3"/>
+                            <TextBlock Text="{Binding Country.Name}" Grid.Column="4"/>
+                            <TextBlock Text="{Binding OriginalLanguage.Name}" Grid.Column="5"/>
+                            <TextBlock Text="{Binding PageRabge}" Grid.Column="6"/>
+                            <TextBlock Text="{Binding WordCount}" Grid.Column="7"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+    </Grid>
+</Page>
